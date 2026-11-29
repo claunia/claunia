@@ -109,6 +109,7 @@ timeline
         2025 : AaruFormat V2 · libaaruformat 1.0 alpha · full Aaru GUI
         2026 : OBMAFS3 open-sourced · Aaru 6.0 beta · retired, still tinkering
              : Media Muxing Wizard, the muxer that understands the video it carries
+             : NeXT, BeBox, AmigaOne & Pegasos II brought to LEMU
 ```
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:ff2a6d,50:9d4edd,100:05d9e8&height=3" width="100%"/>
@@ -242,6 +243,35 @@ mmw queue add *.mkv && mmw queue start           # batch a whole season
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:ff2a6d,50:9d4edd,100:05d9e8&height=3" width="100%"/>
 
+## 🖥️ LEMU — teaching QEMU to be a museum
+
+<div align="center">
+
+<a href="https://github.com/tenox7/lemu"><img src="https://github-readme-stats.vercel.app/api/pin/?username=tenox7&repo=lemu&bg_color=1a0b2e&title_color=ff2a6d&text_color=e0c3fc&icon_color=05d9e8&border_color=9d4edd&show_owner=true" alt="LEMU"/></a>
+
+<img src="https://img.shields.io/badge/NeXT-7_machines-ff2a6d?style=for-the-badge&labelColor=1a0b2e"/>
+<img src="https://img.shields.io/badge/BeBox-BeOS_1.1_%E2%86%92_R5-9d4edd?style=for-the-badge&labelColor=1a0b2e"/>
+<img src="https://img.shields.io/badge/AmigaOS_4-%2B_MorphOS-c77dff?style=for-the-badge&labelColor=1a0b2e"/>
+<img src="https://img.shields.io/badge/%2B70K_lines-of_emulation-ff6ec7?style=for-the-badge&labelColor=1a0b2e"/>
+
+</div>
+
+> *QEMU runs modern machines. **[LEMU](https://github.com/tenox7/lemu)**, tenox7's fork of QEMU, runs the ones we keep in museums, ready to boot out of the box.*
+
+I've been bringing machines from my own shelves to LEMU, one PR at a time:
+
+| | Contribution | What it brings |
+|---|---|---|
+| ⬛ | [**The seven NeXT computers**](https://github.com/tenox7/lemu/pull/4) | NeXT Computer, NeXTcube, NeXTstation, and their Color and Turbo variants. I finished the work my GSoC intern started: the 68030 MMU, 68040 MMU fixes, the MB8795 ethernet, the DSP56001, the Canon magneto-optical drive, and every accessory. In user network mode, BOOTP, NetInfo and NFS let a NeXT join a NeXT network on its own. Floppy, SCSI, CD, MO, sound, DSP, color, Turbo and Nitro all work. |
+| 🧮 | [**68040 fixes**](https://github.com/tenox7/lemu/pull/11) | The 680x0 changes from the NeXT work that help every machine: the modified bit on a page's first write, interrupt handlers that are no longer traced, and packed decimal reals as the 6888x converts them. |
+| 🫐 | [**The BeBox**](https://github.com/tenox7/lemu/pull/3) *(in review)* | The MPC105 host bridge, the 82091AA Super I/O, and fixes to Cirrus VGA, 8042, NE2000, Tulip (now also a 21041), CS4231A, the i8257 and ISA IDE. Boots **BeOS 1.1d7, DR8, R3, R4, R4.5 and R5** with sound, SCSI, IDE, four serial ports, networking and color. Sorry, no GeekPort. |
+| 🌀 | [**AmigaOne, Pegasos II, Sam440ep &amp; Sam460ex**](https://github.com/tenox7/lemu/pull/6) *(in review)* | Every board AmigaOS 4.0 and 4.1 runs on, completed down to the firmware: U-Boot for the AmigaOne and Sam440ep, official SmartFirmware for the Pegasos II, and the VT6102, 3C920, SiI3114, ISP1561, CS4281, EMAC4 and Marvell Discovery II chips. **MorphOS** came along for the ride. It also adds 2D and 3D acceleration with T&amp;L to the **Radeon 7000 and 9000**, tested with GLQuake and Quake 3, and every guest gets it. |
+| 💾 | [**Quadra 800 floppies**](https://github.com/tenox7/lemu/pull/14) *(in review)* | SWIM2 and a SuperDrive, so Mac OS and A/UX can read, write and format 400K, 800K, 720K and 1.44M floppies, and even install System 7.5.3 from 16 of them. |
+| 🧬 | [**AaruFormat**](https://github.com/tenox7/lemu/pull/7) | Boot straight from Aaru images, with compression, deduplication and erasure coding. ATAPI and SCSI drives now return real multi-track, multi-session TOCs and raw 2352-byte sectors, and `qemu-img` can convert to AaruFormat. |
+| 🎵 | [**Sony MD-DATA**](https://github.com/tenox7/lemu/pull/2) | Emulation of the MDH-10 and MDM-110 MiniDisc Data drives. Yes, really. |
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:ff2a6d,50:9d4edd,100:05d9e8&height=3" width="100%"/>
+
 ## 🧰 The workshop
 
 <div align="center">
@@ -295,6 +325,7 @@ mmw queue add *.mkv && mmw queue start           # batch a whole season
 <summary><b>🔌 Contributions &amp; friends</b></summary>
 
 - 🖥️ **[VARCem](https://github.com/VARCem/VARCem)**: organisation member · **[86Box](https://github.com/86Box/86Box)**: cross-platform build fixes and CD-R emulation tinkering
+- 🖥️ **[LEMU](https://github.com/tenox7/lemu)**: NeXT, BeBox, AmigaOne, Pegasos II and Sam440ep machines, AaruFormat and MD-DATA support
 - 🍎 **[DingusPPC](https://github.com/dingusppc/dingusppc)**: SuperDrive fixes
 - 🎮 **[Hit Save!](https://hitsave.org)**: co-founder, former CTO and emeritus member of the video game preservation non-profit
 - 🧪 **qemudb**: the QEMU official OS support list, built on WINE's AppDB
